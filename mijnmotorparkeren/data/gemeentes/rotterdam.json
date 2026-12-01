@@ -31,26 +31,32 @@
     "lng": 4.47917
   },
   "parkingRules": {
-    "free": true,
+    "free": false,
     "paid": {
-      "enabled": false
+      "enabled": true
     },
     "permits": {
       "required": false
     },
     "motorcycleSpecific": {
       "allowedOnSidewalk": true,
-      "freeInPaidZones": true,
-      "notes": "In Rotterdam is het gedoogd om een motorfiets op de stoep te parkeren, mits dit geen hinder oplevert. Parkeren in een parkeervak is gratis voor motoren per 16-01-2025. Dit kan in de toekomst veranderen."
+      "freeInPaidZones": false,
+      "notes": "Motoren betalen parkeerbelasting in een betaald parkeervak, net als andere motorvoertuigen. Buiten de parkeervakken gelden de normale verkeersregels. Parkeren op de stoep wordt gedoogd, mits dit geen hinder oplevert."
     }
   },
-  "lastUpdated": "2025-01-16",
+  "lastUpdated": "2026-12-01",
   "sources": [
     {
-      "type": "community",
-      "name": "MotorOpDeStoep.nl",
-      "url": "https://motoropdestoep.nl/gemeente/rotterdam",
-      "date": "2025-01-16"
+      "type": "official",
+      "name": "Gemeente Rotterdam - Betaald parkeren",
+      "url": "https://www.rotterdam.nl/betaald-parkeren",
+      "date": "2026-12-01"
+    },
+    {
+      "type": "regulation",
+      "name": "Verordening parkeerregulering en parkeerbelastingen Rotterdam 2026",
+      "url": "https://lokaleregelgeving.overheid.nl/CVDR748617/",
+      "date": "2026-12-01"
     }
   ]
 }
