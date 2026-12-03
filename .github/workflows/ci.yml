@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     permissions:
-      contents: read
+      contents: write
       packages: write
 
     steps:
@@ -118,3 +118,23 @@ jobs:
         build-args: PUBLIC_DATA_VERSION=${{ github.sha }}
         cache-from: type=gha
         cache-to: type=gha,mode=max
+
+    - name: Create release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        BEFORE: ${{ github.event.before }}
+        SERVER: ${{ github.server_url }}
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.run_id }}
+      run: |
+        SHORT=${GITHUB_SHA::7}
+        cat > notes.md <<EOT
+        Image: \`ghcr.io/${REPO,,}:main-$SHORT\` (also tagged \`latest\`)
+        Validation: $SERVER/$REPO/actions/runs/$RUN_ID
+
+        Download the attached \`docker-compose.yml\` and run \`docker compose up -d\`.
+
+        If you're interested in the changes, [click here to see the diff]($SERVER/$REPO/compare/$BEFORE...$GITHUB_SHA).
+        EOT
+        sed -i "s|:latest|:main-$SHORT|" docker-compose.yml
+        gh release create "main-$SHORT" --target "$GITHUB_SHA" --title "Docker image $SHORT ($(date -u +%F))" --notes-file notes.md docker-compose.yml
