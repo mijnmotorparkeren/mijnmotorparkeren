@@ -7,9 +7,6 @@
     "lng": 6.07
   },
   "parkingRules": {
-    "permits": {
-      "required": false
-    },
     "motorcycleSpecific": {
       "allowedOnSidewalk": false,
       "notes": "De gemeente Rheden heeft geen afwijkend parkeerbeleid, motoren mogen formeel niet op de stoep worden geparkeerd. Er zijn geen betaald parkeerzones in de gemeente, maar wel blauwe zones. Hiervoor hoeft geen parkeerschijf gebruikt te worden."

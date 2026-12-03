@@ -7,9 +7,6 @@
     "lng": 4.8609
   },
   "parkingRules": {
-    "permits": {
-      "required": false
-    },
     "motorcycleSpecific": {
       "allowedOnSidewalk": false,
       "freeInPaidZones": false,
