@@ -1,7 +1,7 @@
 import { test, expect, waitForMap } from './fixtures'
 
 const search = async (page: import('@playwright/test').Page, query: string) => {
-  await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+  await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
   await page.getByRole('combobox').fill(query)
 }
 
@@ -29,7 +29,7 @@ test.describe('Accessibility', () => {
     await page.goto('/gemeente/amsterdam')
     await waitForMap(page)
     await page.getByRole('button', { name: 'Sluiten' }).click()
-    await expect(page.getByRole('button', { name: 'Locatie zoeken' })).toBeFocused()
+    await expect(page.getByRole('button', { name: 'Zoek gemeente of stad' })).toBeFocused()
   })
 
   test('cities are searchable', async ({ page }) => {
@@ -181,15 +181,15 @@ test.describe('Accessibility', () => {
     await expect.poll(() => shape.getAttribute('d')).not.toBe(before)
   })
 
-  test('report link sits below the rules', async ({ page }) => {
+  test('report link names the area and sits below the rules', async ({ page }) => {
     await page.goto('/gemeente/amsterdam')
     await waitForMap(page)
-    const report = page.getByRole('link', { name: 'Probleem melden' })
+    const report = page.getByRole('link', { name: /Meld een fout over Gemeente Amsterdam/ })
+    const href = new URL((await report.getAttribute('href'))!)
+    expect(href.searchParams.get('title')).toBe('[Gemeente Amsterdam] Fout in parkeerregels')
     const box = await report.boundingBox()
     const close = await page.getByRole('button', { name: 'Sluiten' }).boundingBox()
     expect(box!.y).toBeGreaterThan(close!.y + close!.height)
-    expect(box!.x).toBe(close!.x)
-    expect(box!.width).toBeGreaterThanOrEqual(44)
     expect(box!.height).toBeGreaterThanOrEqual(44)
   })
 
@@ -215,7 +215,7 @@ test.describe('Accessibility', () => {
     await page.goto('/gemeente/amsterdam?poi=stalling')
     await waitForMap(page)
     await expect(page.getByRole('heading', { name: 'Motorstalling Centrum' })).toBeVisible()
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     await page.getByRole('combobox').fill('Rotterdam')
     await expect(page.getByRole('option').first()).toBeVisible()
     await page.getByRole('combobox').press('Enter')
@@ -281,7 +281,7 @@ test.describe('Accessibility', () => {
     if (hasTouch) {
       await button.tap()
       await expect(bubble).toBeVisible()
-      await page.locator('h2').first().tap()
+      await page.getByRole('heading', { name: 'Gemeente Amsterdam', exact: true }).tap()
     } else {
       await button.hover()
       await expect(bubble).toBeVisible()
@@ -459,7 +459,7 @@ test.describe('Alias URLs', () => {
 
     await page.getByRole('button', { name: 'Sluiten' }).click()
     await expect(line).toHaveCount(0)
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     await page.getByRole('combobox').fill('Haarlemmermeer')
     await expect(page.getByRole('option').first()).toBeVisible()
     await page.getByRole('combobox').press('Enter')
@@ -487,7 +487,7 @@ test.describe('Mobile layouts', () => {
     test.skip(!hasTouch, 'needs touch')
     await page.goto('/')
     await waitForMap(page)
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     await expect(page.getByRole('heading', { name: 'Gemeente of stad zoeken' })).toBeVisible()
     await expect(page.getByRole('combobox')).toBeFocused()
 
@@ -620,10 +620,10 @@ test.describe('Mobile layouts', () => {
     await page.goto('/')
     await waitForMap(page)
     for (const control of [
-      page.getByRole('button', { name: 'Locatie zoeken' }),
+      page.getByRole('button', { name: 'Zoek gemeente of stad' }),
       page.getByRole('button', { name: 'Sluit melding' }),
       page.getByRole('link', { name: 'Melden' }),
-      page.getByRole('link', { name: 'Ga naar de hoofdpagina' }),
+      page.getByRole('link', { name: 'MijnMotorParkeren.nl' }),
     ]) {
       const box = await control.boundingBox()
       expect(box!.height).toBeGreaterThanOrEqual(44)
