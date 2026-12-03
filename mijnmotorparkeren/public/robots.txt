@@ -13,7 +13,7 @@ Allow: /android-chrome-*.png
 Allow: /apple-touch-icon.png
 Allow: /favicon.ico
 Allow: /llms.txt
-Allow: /data/*.json$
+Allow: /llms-full.txt
 
 # Crawl delay to be respectful
 Crawl-delay: 1

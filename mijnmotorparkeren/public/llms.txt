@@ -1,0 +1,15 @@
+# MijnMotorParkeren
+
+> Motorcycle parking rules per Dutch municipality. llms-full.txt contains the full data in one file. Do not scrape the HTML pages.
+
+A missing fact is unknown. City rules override the rules of the parent municipality inside the city area. Check the update date and sources before presenting a rule as current. Rule notes, names and descriptions are in Dutch.
+
+License: EUPL 1.2. Credit MijnMotorParkeren as the source.
+
+## Data
+
+- [All rules](https://mijnmotorparkeren.nl/llms-full.txt): all municipalities and cities with rules, parking locations and sources. The file supports `ETag` and `If-None-Match`.
+
+## Optional
+
+- [Source code and data](https://github.com/mijnmotorparkeren/mijnmotorparkeren): JSON source files and error reports via GitHub issues

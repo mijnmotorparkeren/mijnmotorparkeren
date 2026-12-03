@@ -40,13 +40,9 @@ async function buildCityIndex(): Promise<string> {
   return JSON.stringify({ cities })
 }
 
-export async function getCityIndex(): Promise<string> {
-  if (!cache || import.meta.env.DEV) cache = await buildCityIndex()
-  return cache
-}
-
 export const GET: APIRoute = async () => {
-  return new Response(await getCityIndex(), {
+  if (!cache || import.meta.env.DEV) cache = await buildCityIndex()
+  return new Response(cache, {
     headers: {
       'Content-Type': 'application/json',
       'Cache-Control': import.meta.env.DEV ? 'no-store' : 'public, max-age=3600',
