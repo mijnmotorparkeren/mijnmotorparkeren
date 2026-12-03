@@ -1,0 +1,198 @@
+---
+import '@fontsource-variable/inter/wght.css'
+import { ArrowRight, ChevronDown, ExternalLink, Pencil } from 'lucide-react'
+import BaseLayout from './BaseLayout.astro'
+import { Header } from '../components/Layout/Header'
+import { PromoBar } from '../components/Layout/PromoBar'
+import { PageActions } from '../components/Page/PageActions'
+import { TableOfContents } from '../components/Page/TableOfContents'
+
+const { frontmatter, headings = [] } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '')
+const slug = path.split('/').pop()
+const canonical = new URL(path, 'https://mijnmotorparkeren.nl').toString()
+const editUrl = `https://github.com/mijnmotorparkeren/mijnmotorparkeren/edit/main/mijnmotorparkeren/src/pages/p/${slug}.md`
+const updated = new Date(frontmatter.updated).toLocaleDateString('nl-NL', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+})
+const toc = headings.filter((h: { depth: number }) => h.depth === 2)
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description} canonical={canonical}>
+  <div class="min-h-screen bg-white text-gray-900">
+    <PromoBar client:load />
+    <Header client:load />
+
+    {toc.length > 1 && (
+      <details class="mobile-toc group xl:hidden">
+        <summary>
+          Op deze pagina
+          <ChevronDown
+            className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </summary>
+        <ul>
+          <li>
+            <a href="#_top">Overzicht</a>
+          </li>
+          {toc.map((h: { slug: string; text: string }) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
+    <div class="mx-auto flex w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="min-w-0 grow xl:flex xl:justify-between xl:gap-16">
+        <main id="_top" class="min-w-0 grow pb-24 pt-12 lg:pt-20">
+          <div class="max-w-[50rem]">
+            <div class="flex items-start justify-between gap-4">
+              <h1 class="text-3xl font-bold tracking-tight text-balance text-gray-900 sm:text-4xl">
+                {frontmatter.heading}
+              </h1>
+              <PageActions client:load markdownUrl={`${path}.md`} editUrl={editUrl} />
+            </div>
+            <p class="mt-5 text-lg leading-relaxed text-gray-600">{frontmatter.intro}</p>
+
+            <article class="prose-page mt-12">
+              <slot />
+            </article>
+
+            {frontmatter.source && (
+              <p class="mt-12 text-sm leading-relaxed text-gray-600">
+                Bron:{' '}
+                <a
+                  href={frontmatter.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-brand-green-text underline underline-offset-2"
+                >
+                  {frontmatter.source.name}
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+                . Samenvatting, geen juridisch advies.
+              </p>
+            )}
+
+            <footer class="mt-8 space-y-8 border-t border-gray-200 pt-6 text-sm text-gray-600">
+              <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                <a
+                  href={editUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-2 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                >
+                  <Pencil className="size-4" aria-hidden="true" />
+                  Pagina bewerken
+                </a>
+                <p>
+                  Bijgewerkt: <time datetime={frontmatter.updated}>{updated}</time>
+                </p>
+              </div>
+
+              <a
+                href="/"
+                class="flex min-h-20 flex-col items-end justify-center rounded-lg border border-gray-200 px-5 py-4 text-right transition-colors hover:border-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 motion-reduce:transition-none sm:ml-auto sm:w-1/2"
+              >
+                <span class="text-sm text-gray-600">Volgende</span>
+                <span class="inline-flex items-center gap-2 text-lg font-semibold text-gray-900">
+                  Regels per gemeente
+                  <ArrowRight className="size-5" aria-hidden="true" />
+                </span>
+              </a>
+            </footer>
+          </div>
+        </main>
+
+        {toc.length > 1 && (
+          <div class="hidden w-56 flex-none xl:block">
+            <div class="sticky top-16 pt-20 pb-12">
+              <TableOfContents
+                client:load
+                headings={toc.map((h: { slug: string; text: string }) => ({
+                  slug: h.slug,
+                  text: h.text,
+                }))}
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  @reference "../index.css";
+
+  .mobile-toc {
+    @apply sticky top-14 z-40 border-b border-gray-200 bg-white px-4 sm:top-16 sm:px-6 lg:px-8;
+  }
+  .mobile-toc summary {
+    @apply mx-auto flex min-h-12 max-w-7xl cursor-pointer list-none items-center justify-between text-sm font-medium text-gray-900;
+  }
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-toc ul {
+    @apply mx-auto max-w-7xl space-y-1 pb-4 text-sm;
+  }
+  .mobile-toc a {
+    @apply block py-1.5 text-gray-600 hover:text-gray-900;
+  }
+
+  .prose-page {
+    @apply text-[1.0625rem] leading-8 text-gray-800;
+  }
+  .prose-page h2 {
+    @apply mt-16 mb-4 scroll-mt-32 text-2xl font-semibold tracking-tight text-balance text-gray-900;
+  }
+  .prose-page p,
+  .prose-page ul,
+  .prose-page figure {
+    @apply mb-5;
+  }
+  .prose-page ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prose-page a {
+    @apply text-brand-green-text underline decoration-1 underline-offset-[3px] hover:decoration-2;
+  }
+  .prose-page table {
+    @apply mb-8 w-full border-collapse text-base;
+  }
+  .prose-page th {
+    @apply border border-gray-200 bg-gray-50 px-4 py-2.5 text-left text-sm font-semibold text-gray-900;
+  }
+  .prose-page td {
+    @apply border border-gray-200 px-4 py-3 align-top;
+  }
+  .prose-page .aside {
+    @apply mb-8 border-l-4 border-blue-600 bg-blue-50 p-4 text-blue-950;
+  }
+  .prose-page .aside-title {
+    @apply mb-2 flex items-center gap-2 text-base leading-tight font-semibold text-blue-800;
+  }
+  .prose-page .aside svg {
+    @apply size-4 flex-none fill-none stroke-current stroke-2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .prose-page .aside p {
+    @apply mb-0;
+  }
+  .prose-page figure {
+    @apply flex items-center gap-3.5;
+  }
+  .prose-page figcaption {
+    @apply text-[0.9375rem] leading-snug text-gray-600;
+  }
+  .prose-page figcaption strong {
+    @apply block text-lg text-brand-green-text tabular-nums;
+  }
+</style>

@@ -106,7 +106,9 @@ if (process.argv[1] === __filename) (async () => {
         console.log(`Found ${gemeenteRoutes.length} gemeente routes`);
         console.log(`Found ${cityRoutes.length} city routes`);
         
-        const allRoutes = ['/', ...gemeenteRoutes, ...cityRoutes];
+        const pageDir = path.resolve(__dirname, '../src/pages/p');
+        const pageRoutes = (await fs.readdir(pageDir)).filter(f => f.endsWith('.md')).map(f => `/p/${f.slice(0, -3)}`);
+        const allRoutes = ['/', ...gemeenteRoutes, ...cityRoutes, ...pageRoutes];
         console.log(`📋 Total routes: ${allRoutes.length}`);
         
         const sitemap = generateSitemap({ baseUrl, routes: allRoutes, lastmods });
