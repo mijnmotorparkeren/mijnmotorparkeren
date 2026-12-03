@@ -7,7 +7,7 @@ test.describe('Mobile UX', () => {
   test('search opens as bottom sheet', async ({ page }) => {
     await page.goto('/')
     await waitForMap(page)
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     // On mobile the sheet should be anchored to the bottom
@@ -38,7 +38,7 @@ test.describe('Mobile UX', () => {
   test('search button meets 44px touch target', async ({ page }) => {
     await page.goto('/')
     await waitForMap(page)
-    const btn = page.getByRole('button', { name: 'Locatie zoeken' })
+    const btn = page.getByRole('button', { name: 'Zoek gemeente of stad' })
     const box = await btn.boundingBox()
     expect(box!.height).toBeGreaterThanOrEqual(44)
   })
@@ -333,7 +333,7 @@ test.describe('Mobile POI sheet', () => {
     await swipe(page, box.x + 20, box.y + 10, box.y + 130)
     await expect(handle).toHaveAttribute('aria-expanded', 'false')
 
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     await page.getByRole('combobox').fill('Rotterdam')
     // Default list also shows Rotterdam
     await expect(page.getByRole('option')).toHaveCount(1)

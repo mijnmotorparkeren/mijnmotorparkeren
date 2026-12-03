@@ -49,7 +49,16 @@ const AppContent: React.FC<AppProps> = ({ initialGemeenteId, initialCityId, init
   const [selectedCity, setSelectedCity] = useState<City | null>(null)
   const [selectedPOI, setSelectedPOI] = useState<POI | null>(null)
   const [sheetPeek, setSheetPeek] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(() =>
+    new URLSearchParams(window.location.search).has('zoeken')
+  )
+
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has('zoeken')) return
+    url.searchParams.delete('zoeken')
+    window.history.replaceState(window.history.state, '', url)
+  }, [])
   const [detailsLoading, setDetailsLoading] = useState(false)
   const [swipeOffset, setSwipeOffset] = useState(0)
   const [panelPOIs, setPanelPOIs] = useState<POI[]>([])
@@ -545,6 +554,7 @@ const AppContent: React.FC<AppProps> = ({ initialGemeenteId, initialCityId, init
       <Header onSearchOpen={() => setSearchOpen(true)} />
 
       <main className="flex-1 relative overflow-hidden">
+        <h1 className="sr-only">Parkeerregels voor motoren per gemeente</h1>
         <div role="status" className="sr-only">
           {[detailsLoading && 'Parkeerregels laden', isOffline && MESSAGES.OFFLINE, shareResult]
             .filter(Boolean)
@@ -586,7 +596,7 @@ const AppContent: React.FC<AppProps> = ({ initialGemeenteId, initialCityId, init
             aria-busy={detailsLoading}
             tabIndex={-1}
             data-poi-sheet={selectedPOI ? '' : undefined}
-            className="outline-none absolute bottom-0 sm:bottom-4 left-0 sm:left-auto w-full right-0 sm:right-4 bg-white rounded-t-2xl sm:rounded-xl shadow-2xl px-4 pt-4 max-w-full sm:max-w-sm z-[1001] border-t border-gray-200 sm:border-none max-h-[min(75vh,100%)] sm:max-h-[calc(100%-2rem)] overflow-y-auto [overscroll-behavior-y:contain] [animation:slide-up_0.3s_ease-out] sm:[animation:none]"
+            className="outline-none absolute bottom-0 sm:bottom-4 left-0 sm:left-auto w-full right-0 sm:right-4 bg-white rounded-t-2xl sm:rounded-xl shadow-2xl px-4 pt-4 max-w-full sm:max-w-sm z-[1001] border-t border-gray-200 sm:border-none max-h-[min(75vh,100%)] sm:max-h-[calc(100%-2rem)] overflow-y-auto scroll-pb-24 [overscroll-behavior-y:contain] [animation:slide-up_0.3s_ease-out] sm:[animation:none] motion-reduce:[animation:none]"
             style={{
               boxShadow: '0 8px 32px rgba(0,0,0,0.18)',
               transform: swipeOffset > 0 ? `translateY(${swipeOffset}px)` : undefined,

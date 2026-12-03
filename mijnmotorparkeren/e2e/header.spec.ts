@@ -7,13 +7,13 @@ test.describe('Header', () => {
   })
 
   test('logo links to home', async ({ page }) => {
-    const logo = page.getByRole('link', { name: 'Ga naar de hoofdpagina' })
+    const logo = page.getByRole('link', { name: 'MijnMotorParkeren.nl' })
     await expect(logo).toBeVisible()
     await expect(logo).toHaveAttribute('href', '/')
   })
 
   test('search button opens spotlight', async ({ page }) => {
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await expect(page.getByPlaceholder('Zoek gemeente of stad...')).toBeFocused()
   })
@@ -31,7 +31,7 @@ test.describe('Header', () => {
   })
 
   test('search shows results and allows selection', async ({ page }) => {
-    await page.getByRole('button', { name: 'Locatie zoeken' }).click()
+    await page.getByRole('button', { name: 'Zoek gemeente of stad' }).click()
     await page.getByPlaceholder('Zoek gemeente of stad...').fill('Amsterdam')
     await expect(page.getByText('Amsterdam').first()).toBeVisible()
     await page.getByText('Amsterdam').first().click()

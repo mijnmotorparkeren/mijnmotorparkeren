@@ -7,9 +7,6 @@
     "lng": 5.606
   },
   "parkingRules": {
-    "permits": {
-      "required": false
-    },
     "motorcycleSpecific": {
       "allowedOnSidewalk": true,
       "notes": "In de gemeente Cranendonck wordt het parkeren van motoren op de stoep of het trottoir gedoogd, zolang dit geen hinder oplevert voor andere weggebruikers, zoals mindervaliden, rolstoelgebruikers, mensen met kinderwagens, enzovoort. Gemeente Cranendonck kent geen betaald parkeerzones."

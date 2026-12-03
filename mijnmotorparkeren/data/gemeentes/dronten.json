@@ -8,12 +8,6 @@
     "lng": 5.718
   },
   "parkingRules": {
-    "paid": {
-      "enabled": false
-    },
-    "permits": {
-      "required": false
-    },
     "motorcycleSpecific": {
       "allowedOnSidewalk": true,
       "notes": "Een motor mag op de stoep worden geparkeerd, dat wordt gedoogd. Daarbij is het wel van belang dat de doorgang niet wordt geblokkeerd. Er is momenteel geen betaald parkeren in Dronten."

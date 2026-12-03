@@ -7,9 +7,6 @@
     "lng": 6.008
   },
   "parkingRules": {
-    "permits": {
-      "required": false
-    },
     "motorcycleSpecific": {
       "notes": "Er zijn geen gegevens over parkeerregels beschikbaar voor deze gemeente."
     }

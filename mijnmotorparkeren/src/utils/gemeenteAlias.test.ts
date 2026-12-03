@@ -14,7 +14,10 @@ describe('slugify', () => {
 })
 
 describe('landingSlugs', () => {
-  const withRules = { lastUpdated: '2026-01-01', alternativeNames: ['Hoofddorp'] }
+  const withRules = {
+    parkingRules: { motorcycleSpecific: { allowedOnSidewalk: true } },
+    alternativeNames: ['Hoofddorp'],
+  }
 
   it('gives places a page when the gemeente has rules', () => {
     expect(landingSlugs(withRules)).toEqual(['hoofddorp'])

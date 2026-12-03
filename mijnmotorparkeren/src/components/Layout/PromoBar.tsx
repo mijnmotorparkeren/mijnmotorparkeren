@@ -12,7 +12,10 @@ export const PromoBar: React.FC = () => {
   if (!visible || !currentItem) return null
 
   return (
-    <div className="w-full bg-[--color-brand-green] border-b border-green-200">
+    <aside
+      aria-label="Mededeling"
+      className="w-full bg-[--color-brand-green] border-b border-green-200"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-11 flex items-center justify-center gap-3 text-sm min-w-0">
         <span className="text-green-900 truncate min-w-0 flex-1">{currentItem.text}</span>
         {currentItem.link && currentItem.linkText && (
@@ -33,7 +36,7 @@ export const PromoBar: React.FC = () => {
           <X className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
-    </div>
+    </aside>
   )
 }
 

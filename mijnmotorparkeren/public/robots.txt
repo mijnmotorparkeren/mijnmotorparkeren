@@ -12,6 +12,8 @@ Allow: /sitemap.xml
 Allow: /android-chrome-*.png
 Allow: /apple-touch-icon.png
 Allow: /favicon.ico
+Allow: /llms.txt
+Allow: /llms-full.txt
 
 # Crawl delay to be respectful
 Crawl-delay: 1
@@ -19,15 +21,4 @@ Crawl-delay: 1
 # Sitemap location
 Sitemap: https://mijnmotorparkeren.nl/sitemap.xml
 
-# Specific bot instructions
-User-agent: Googlebot
-Disallow: /private/
-Disallow: /admin/
-Allow: /gemeente/
-Allow: /stad/
-
-User-agent: Bingbot
-Disallow: /private/
-Disallow: /admin/
-Allow: /gemeente/
-Allow: /stad/
+# Data for agents: https://mijnmotorparkeren.nl/llms.txt

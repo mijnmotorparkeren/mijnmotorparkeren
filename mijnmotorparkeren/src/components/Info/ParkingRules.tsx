@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Mail,
   Calendar,
+  FileText,
   type LucideIcon,
 } from 'lucide-react'
 import type { Gemeente } from '../../types/gemeente'
@@ -18,6 +19,7 @@ import type { POI } from '../../types/poi'
 import { POI_TYPE_CONFIG } from '../../types/poi'
 import { POIDot } from './POIDetails'
 import { clsx } from 'clsx'
+import { reportUrl } from '../../utils/reportUrl'
 
 interface ParkingRulesProps {
   gemeente?: Gemeente | null
@@ -158,10 +160,12 @@ export const ParkingRules: React.FC<ParkingRulesProps> = ({
   const restrictions = parkingRules?.restrictions
   const permits = parkingRules?.permits
 
+  const email = 'contact' in data ? data.contact?.email : undefined
   const shownSources = data.sources?.slice(0, 2) ?? []
   const linkedSources = shownSources.filter((source) => source.url)
   const namedSources = shownSources.filter((source) => !source.url && source.name)
   const hiddenSourceCount = (data.sources?.length ?? 0) - shownSources.length
+  const hasMeta = !!data.lastUpdated || shownSources.length > 0 || (!!email && email !== '#')
 
   const rules = [
     moto?.allowedOnSidewalk === true && (
@@ -263,7 +267,7 @@ export const ParkingRules: React.FC<ParkingRulesProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="-mr-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
+              className="-mr-3 min-w-11 min-h-11 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
               aria-label="Sluiten"
             >
               <X className="h-5 w-5 text-gray-600" aria-hidden="true" />
@@ -287,9 +291,16 @@ export const ParkingRules: React.FC<ParkingRulesProps> = ({
 
       {/* Content */}
       <div className="mt-3 space-y-5">
-        {!parkingRules && (
-          <p className="text-sm text-gray-600">
-            Er zijn geen gegevens over parkeerregels beschikbaar voor deze gemeente.
+        {rules.length === 0 && !moto?.notes && (
+          <p className="text-base leading-relaxed text-gray-700">
+            We hebben nog geen regels voor {data.name}. Meestal gelden de{' '}
+            <a
+              href="/p/richtlijnen"
+              className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800"
+            >
+              landelijke richtlijnen
+            </a>
+            .
           </p>
         )}
 
@@ -329,83 +340,87 @@ export const ParkingRules: React.FC<ParkingRulesProps> = ({
           </div>
         )}
 
-        {/* Modern footer */}
-        <div className="border-t border-gray-200 pt-2">
-          <div className="flex flex-wrap items-start justify-between gap-x-4">
-            {/* Omitted when unknown */}
-            {(data.lastUpdated || namedSources.length > 0) && (
-              <div className="min-w-0 grow basis-40 text-sm text-gray-600">
-                {data.lastUpdated && (
-                  <div className="flex min-h-11 items-center gap-2">
-                    <Calendar className="h-3.5 w-3.5 flex-none" aria-hidden="true" />
-                    <span>{new Date(data.lastUpdated).toLocaleDateString('nl-NL')}</span>
-                  </div>
-                )}
-                {namedSources.map((source, index) => (
-                  <SourceName key={index} name={source.name as string} />
-                ))}
-              </div>
-            )}
-
-            {/* Contact & Sources in a flex row for mobile, stacked for larger screens */}
-            <div className="ml-auto flex flex-shrink-0 items-center gap-4">
-              {/* Contact */}
-              {'contact' in data && data.contact?.email ? (
-                data.contact.email && data.contact.email !== '#' ? (
-                  <a
-                    href={`mailto:${data.contact.email}`}
-                    className="flex items-center gap-1.5 min-h-11 text-sm text-blue-700 hover:text-blue-800 transition-colors group"
-                  >
-                    <Mail
-                      className="h-3.5 w-3.5 flex-none group-hover:scale-110 transition-transform"
-                      aria-hidden="true"
-                    />
-                    <span>Contact</span>
-                  </a>
-                ) : (
-                  <span className="flex items-center gap-1.5 text-sm text-gray-600 cursor-not-allowed">
-                    <Mail className="h-3.5 w-3.5 flex-none" aria-hidden="true" />
-                    <span>Contact</span>
+        <footer className="border-t border-gray-200 pt-2 text-sm text-gray-700">
+          {hasMeta && (
+            <ul>
+              {data.lastUpdated && (
+                <li className="flex min-h-11 items-center gap-3">
+                  <Calendar className="h-4 w-4 flex-none text-gray-500" aria-hidden="true" />
+                  <span>
+                    Bijgewerkt{' '}
+                    <time dateTime={data.lastUpdated} className="tabular-nums">
+                      {new Date(data.lastUpdated).toLocaleDateString('nl-NL', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </time>
                   </span>
-                )
-              ) : null}
-
-              {/* Linked sources */}
+                </li>
+              )}
               {linkedSources.map((source, index) => (
-                <a
-                  key={index}
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 min-h-11 min-w-11 text-sm text-blue-700 hover:text-blue-800 transition-colors group"
-                  title={source.name || source.type}
-                  aria-label={source.name ? `Bron: ${source.name}` : 'Bron'}
-                >
-                  <ExternalLink
-                    className="h-3.5 w-3.5 flex-none group-hover:scale-110 transition-transform"
-                    aria-hidden="true"
-                  />
-                  <span>Bron</span>
-                </a>
+                <li key={`link-${index}`} className="flex min-h-11 items-center gap-3">
+                  <ExternalLink className="h-4 w-4 flex-none text-gray-500" aria-hidden="true" />
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-w-0 truncate text-blue-700 underline-offset-2 hover:text-blue-800 hover:underline"
+                  >
+                    {source.name || 'Officiële bron'}
+                  </a>
+                </li>
+              ))}
+              {namedSources.map((source, index) => (
+                <li key={`name-${index}`} className="flex items-center gap-3">
+                  <FileText className="h-4 w-4 flex-none text-gray-500" aria-hidden="true" />
+                  <div className="min-w-0 grow">
+                    <SourceName name={source.name as string} />
+                  </div>
+                </li>
               ))}
               {hiddenSourceCount > 0 && (
-                <span className="text-sm text-gray-600">+{hiddenSourceCount}</span>
+                <li className="flex min-h-11 items-center gap-3 text-gray-600">
+                  <span className="w-4 flex-none" aria-hidden="true" />
+                  {hiddenSourceCount === 1
+                    ? '1 andere bron'
+                    : `${hiddenSourceCount} andere bronnen`}
+                </li>
               )}
+              {email && email !== '#' && (
+                <li className="flex min-h-11 items-center gap-3">
+                  <Mail className="h-4 w-4 flex-none text-gray-500" aria-hidden="true" />
+                  <a
+                    href={`mailto:${email}`}
+                    className="min-w-0 truncate text-blue-700 underline-offset-2 hover:text-blue-800 hover:underline"
+                  >
+                    {email}
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
 
-              {/* Report sits with the source */}
-              <a
-                href="https://github.com/mijnmotorparkeren/mijnmotorparkeren/issues"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Probleem melden"
-                aria-label="Probleem melden"
-                className="-mr-3 flex min-h-11 min-w-11 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
-              >
-                <Flag className="h-5 w-5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
+          <a
+            href={reportUrl(data.name, `/${isCity ? 'stad' : 'gemeente'}/${data.id}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={clsx(
+              'group flex min-h-13 items-center gap-3 py-2 text-gray-700',
+              hasMeta && 'mt-1 border-t border-gray-200'
+            )}
+          >
+            <Flag className="h-4 w-4 flex-none text-brand-green-text" aria-hidden="true" />
+            <span className="min-w-0 grow leading-snug">
+              Klopt er iets niet?{' '}
+              <span className="whitespace-nowrap font-semibold text-brand-green-text underline underline-offset-2 group-hover:decoration-2">
+                Meld een fout
+              </span>
+              <span className="sr-only"> over {data.name} (opent GitHub)</span>
+            </span>
+            <ExternalLink className="h-4 w-4 flex-none text-gray-500" aria-hidden="true" />
+          </a>
+        </footer>
       </div>
     </div>
   )

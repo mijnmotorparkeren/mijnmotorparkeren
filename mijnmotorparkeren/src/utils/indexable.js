@@ -2,8 +2,9 @@
 const STUB_NOTES = 'Er zijn geen gegevens over parkeerregels beschikbaar voor deze gemeente.'
 
 export const isThinGemeente = (gemeente) => {
-  const notes = gemeente.parkingRules?.motorcycleSpecific?.notes
-  return !gemeente.lastUpdated && !gemeente.sources?.length && (!notes || notes === STUB_NOTES)
+  const { motorcycleSpecific = {}, ...rules } = gemeente.parkingRules ?? {}
+  const { notes, ...facts } = motorcycleSpecific
+  return (!notes || notes === STUB_NOTES) && !Object.keys({ ...rules, ...facts }).length
 }
 export const isThinCity = (city) => !city.parkingRules
 

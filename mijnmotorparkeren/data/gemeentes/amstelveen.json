@@ -8,12 +8,6 @@
   },
   "parkingRules": {
     "free": false,
-    "paid": {
-      "enabled": false
-    },
-    "permits": {
-      "required": false
-    },
     "motorcycleSpecific": {
       "allowedOnSidewalk": true,
       "freeInPaidZones": false,

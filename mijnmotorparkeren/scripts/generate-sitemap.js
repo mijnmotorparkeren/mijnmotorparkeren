@@ -2,7 +2,7 @@
 import { fileURLToPath } from 'url';
 import path from 'path';
 import fs from 'fs/promises';
-import { landingSlugs } from '../src/utils/indexable.js';
+import { isThinCity, isThinGemeente, landingSlugs } from '../src/utils/indexable.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,14 +21,16 @@ export function getLastmod(entity) {
 
 async function getGemeenteAndCityIds() {
     // Dynamically load gemeente and city ids from data files
-    const gemeentes = await readEntities(path.resolve(__dirname, '../data/gemeentes'));
-    const cities = await readEntities(path.resolve(__dirname, '../data/city'));
+    const all = await readEntities(path.resolve(__dirname, '../data/gemeentes'));
+    // Thin pages are noindex
+    const gemeentes = all.filter(g => !isThinGemeente(g));
+    const cities = (await readEntities(path.resolve(__dirname, '../data/city'))).filter(c => !isThinCity(c));
 
     const lastmods = {};
     gemeentes.forEach(g => { lastmods[`/gemeente/${g.id}`] = getLastmod(g); });
 
     // Real gemeente files win
-    const ids = new Set(gemeentes.map(g => g.id));
+    const ids = new Set(all.map(g => g.id));
     const placeRoutes = gemeentes.flatMap(g => landingSlugs(g)
         .filter(slug => !ids.has(slug))
         .map(slug => {
@@ -106,7 +108,9 @@ if (process.argv[1] === __filename) (async () => {
         console.log(`Found ${gemeenteRoutes.length} gemeente routes`);
         console.log(`Found ${cityRoutes.length} city routes`);
         
-        const allRoutes = ['/', ...gemeenteRoutes, ...cityRoutes];
+        const pageDir = path.resolve(__dirname, '../src/pages/p');
+        const pageRoutes = (await fs.readdir(pageDir)).filter(f => f.endsWith('.md')).map(f => `/p/${f.slice(0, -3)}`);
+        const allRoutes = ['/', ...gemeenteRoutes, ...cityRoutes, ...pageRoutes];
         console.log(`📋 Total routes: ${allRoutes.length}`);
         
         const sitemap = generateSitemap({ baseUrl, routes: allRoutes, lastmods });

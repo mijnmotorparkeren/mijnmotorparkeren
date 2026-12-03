@@ -144,7 +144,7 @@ const ParkingLegend: React.FC<{
       )}
     >
       {collapsible ? (
-        <h4 className={clsx('text-sm text-gray-800', !hidden && '-mt-3 mb-1')}>
+        <h2 className={clsx('text-sm text-gray-800', !hidden && '-mt-3 mb-1')}>
           <button
             type="button"
             onClick={onToggle}
@@ -159,9 +159,9 @@ const ParkingLegend: React.FC<{
               <ChevronDown className="w-4 h-4" aria-hidden="true" />
             )}
           </button>
-        </h4>
+        </h2>
       ) : (
-        <h4 className="font-semibold text-sm mb-3 text-gray-800">Legenda</h4>
+        <h2 className="font-semibold text-sm mb-3 text-gray-800">Legenda</h2>
       )}
       <div id="legend-content" hidden={hidden} className="space-y-2 text-xs">
         {LEGEND_ITEMS.map(({ status, label }) => {
