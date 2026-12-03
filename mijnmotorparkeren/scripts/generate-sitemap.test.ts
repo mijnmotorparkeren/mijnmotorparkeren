@@ -13,11 +13,17 @@ describe('getLastmod', () => {
 })
 
 describe('thin page rules', () => {
-  it('treats gemeentes without research as thin', () => {
+  it('treats gemeentes without rules as thin', () => {
     expect(isThinGemeente({})).toBe(true)
-    expect(isThinGemeente({ sources: [] })).toBe(true)
-    expect(isThinGemeente({ lastUpdated: '2025-05-28', sources: [] })).toBe(false)
-    expect(isThinGemeente({ sources: [{ name: 'A' }] })).toBe(false)
+    expect(isThinGemeente({ lastUpdated: '2025-05-28', sources: [{ name: 'A' }] })).toBe(true)
+  })
+
+  it('indexes gemeentes with a rule, with or without sources', () => {
+    const rules = (parkingRules: object) => ({
+      parkingRules: { motorcycleSpecific: {}, ...parkingRules },
+    })
+    expect(isThinGemeente(rules({ motorcycleSpecific: { allowedOnSidewalk: false } }))).toBe(false)
+    expect(isThinGemeente(rules({ paid: { enabled: true } }))).toBe(false)
   })
 
   it('keeps unsourced gemeentes with real notes', () => {
