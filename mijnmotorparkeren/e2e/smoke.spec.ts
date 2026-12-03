@@ -33,7 +33,9 @@ test.describe('Smoke', () => {
   test('/gemeente/amsterdam loads panel', async ({ page }) => {
     await page.goto('/gemeente/amsterdam')
     await waitForMap(page)
-    await expect(page.getByRole('heading', { name: 'Gemeente Amsterdam', exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: 'Gemeente Amsterdam', exact: true })
+    ).toBeVisible()
   })
 
   test('unknown route shows branded 404', async ({ page }) => {
@@ -83,10 +85,10 @@ test.describe('Smoke', () => {
   })
 })
 
-test.describe('Basisregels page', () => {
+test.describe('Richtlijnen page', () => {
   test('renders article with source and map links', async ({ page }) => {
-    await page.goto('/p/basisregels')
-    await expect(page).toHaveTitle(/Basisregels/)
+    await page.goto('/p/richtlijnen')
+    await expect(page).toHaveTitle(/Richtlijnen/)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Motor parkeren in Nederland')
     await expect(page.getByRole('link', { name: /AVROTROS Radar/ })).toBeVisible()
     await page.getByRole('link', { name: /Volgende/ }).click()
@@ -97,28 +99,28 @@ test.describe('Basisregels page', () => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
     await waitForMap(page)
-    await expect(page.getByRole('link', { name: 'Basisregels' })).toHaveAttribute(
+    await expect(page.getByRole('link', { name: 'Richtlijnen' })).toHaveAttribute(
       'href',
-      '/p/basisregels'
+      '/p/richtlijnen'
     )
     await page.setViewportSize({ width: 390, height: 844 })
     await page.getByRole('button', { name: 'Open menu' }).click()
     await page
       .locator('#mobile-menu')
-      .getByRole('link', { name: /Basisregels/ })
+      .getByRole('link', { name: /Richtlijnen/ })
       .click()
-    await expect(page).toHaveURL(/\/p\/basisregels$/)
+    await expect(page).toHaveURL(/\/p\/richtlijnen$/)
   })
 
   test('search on the page opens spotlight on the map', async ({ page }) => {
-    await page.goto('/p/basisregels')
+    await page.goto('/p/richtlijnen')
     await page.getByRole('link', { name: 'Zoek gemeente of stad' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     await expect(page).toHaveURL(/\/$/)
   })
 
   test('page options menu offers copy, markdown and edit', async ({ page }) => {
-    await page.goto('/p/basisregels')
+    await page.goto('/p/richtlijnen')
     const toggle = page.getByRole('button', { name: 'Pagina-opties' })
     const menu = page.getByRole('menu')
     await expect(async () => {
@@ -128,7 +130,7 @@ test.describe('Basisregels page', () => {
     await expect(menu.getByRole('menuitem')).toHaveCount(3)
     await expect(menu.getByRole('menuitem', { name: /Bekijk als Markdown/ })).toHaveAttribute(
       'href',
-      '/p/basisregels.md'
+      '/p/richtlijnen.md'
     )
     await page.keyboard.press('Escape')
     await expect(menu).not.toBeVisible()
@@ -136,7 +138,7 @@ test.describe('Basisregels page', () => {
   })
 
   test('markdown route returns page source without frontmatter', async ({ request }) => {
-    const response = await request.get('/p/basisregels.md')
+    const response = await request.get('/p/richtlijnen.md')
     expect(response.status()).toBe(200)
     const text = await response.text()
     expect(text.startsWith('# Motor parkeren in Nederland')).toBe(true)

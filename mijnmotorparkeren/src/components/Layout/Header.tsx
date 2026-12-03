@@ -92,13 +92,13 @@ export const Header: React.FC<HeaderProps> = ({ onSearchOpen, onMenuToggle }) =>
 
             <nav aria-label="Hoofdmenu" className="hidden md:flex items-center gap-1 lg:gap-3">
               <a
-                href="/p/basisregels"
-                aria-label="Basisregels"
+                href="/p/richtlijnen"
+                aria-label="Richtlijnen"
                 className="group flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2 text-sm text-gray-700 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               >
                 <BookOpen className="h-4 w-4 flex-none text-brand-green-text" aria-hidden="true" />
                 <span className="hidden lg:inline underline-offset-4 group-hover:underline">
-                  Basisregels
+                  Richtlijnen
                 </span>
               </a>
               <a
@@ -172,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({ onSearchOpen, onMenuToggle }) =>
               <ul className="space-y-1">
                 <li>
                   <a
-                    href="/p/basisregels"
+                    href="/p/richtlijnen"
                     className="flex min-h-16 items-center gap-3 rounded-lg px-3 py-3 hover:bg-gray-50 active:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     <BookOpen
@@ -181,7 +181,7 @@ export const Header: React.FC<HeaderProps> = ({ onSearchOpen, onMenuToggle }) =>
                     />
                     <span className="min-w-0 grow">
                       <span className="block text-base font-semibold text-gray-900">
-                        Basisregels
+                        Richtlijnen
                       </span>
                       <span className="block text-sm text-gray-600">
                         De belangrijkste regels voor het parkeren

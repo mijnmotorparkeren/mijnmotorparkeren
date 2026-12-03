@@ -295,10 +295,10 @@ export const ParkingRules: React.FC<ParkingRulesProps> = ({
           <p className="text-base leading-relaxed text-gray-700">
             We hebben nog geen regels voor {data.name}. Meestal gelden de{' '}
             <a
-              href="/p/basisregels"
+              href="/p/richtlijnen"
               className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800"
             >
-              landelijke basisregels
+              landelijke richtlijnen
             </a>
             .
           </p>

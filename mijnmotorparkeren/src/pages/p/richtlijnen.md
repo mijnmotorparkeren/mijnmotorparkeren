@@ -1,28 +1,30 @@
 ---
 layout: ../../layouts/PageLayout.astro
-title: Basisregels motor parkeren | MijnMotorParkeren.nl
+title: Richtlijnen motor parkeren | MijnMotorParkeren.nl
 description: Motor parkeren in Nederland. Stoepparkeren, 90 cm vrije doorgang, betaald parkeren en slot-eisen van verzekeraars.
 heading: Motor parkeren in Nederland
-intro: Landelijke basisregels. Regels van de gemeente gaan voor en staan per gemeente op de kaart.
+intro: Een overzicht van de landelijke parkeerrichtlijnen voor motoren. Deze richtlijnen kunnen per gemeente worden bepaald.
 updated: 2026-12-03
 source:
   name: AVROTROS Radar, 11 november 2026
   url: https://radar.avrotros.nl/artikel/motor-parkeren-in-de-stad-zo-voorkom-je-boetes-en-problemen-met-je-verzekering-63170
 ---
 
-| Situatie | Regel |
-| --- | --- |
-| Stoep | Gedoogd in bijna alle gemeenten. Minimaal 90 cm vrije doorgang. |
-| Parkeervak in een betaalde zone | Betalen, behalve bij vrijstelling door de gemeente. |
-| Slot | Keurmerk ART-4 of ART-5, vast aan een vast object. |
-
 ## Stoepparkeren
 
-Het Reglement verkeersregels en verkeerstekens (RVV 1990) verbiedt motorvoertuigen op de stoep. Een motor is een motorvoertuig.
+Het Reglement verkeersregels en verkeerstekens [(RVV 1990)](https://wetten.overheid.nl/BWBR0004825/2026-07-01/0) verbiedt motorvoertuigen op de stoep. Een motor is dan ook een motorvoertuig.
 
-Bijna alle gemeenten gedogen motoren op de stoep. Het gedoogbeleid geldt alleen als de motor geen hinder veroorzaakt. Handhavers mogen altijd ingrijpen.
+Bijna alle gemeenten _gedogen_ motoren op de stoep. Het gedoogbeleid geldt alleen als de motor geen hinder veroorzaakt. Handhavers mogen altijd ingrijpen.
 
-De regels per gemeente staan in de Algemene Plaatselijke Verordening (APV). De kaart bevat deze regels per gemeente.
+De regels per gemeente staan in de Algemene Plaatselijke Verordening [(APV)](https://ondernemersplein.overheid.nl/wetten-en-regels/algemene-plaatselijke-verordening-apv/). De kaart bevat deze regels per gemeente, verzameld door vrijwilligers.
+
+| Situatie                        | Regel                                                           |
+| ------------------------------- | --------------------------------------------------------------- |
+| Stoep                           | Gedoogd in bijna alle gemeenten. Minimaal 90 cm vrije doorgang. |
+| Parkeervak in een betaalde zone | Betalen, behalve bij vrijstelling door de gemeente.             |
+| Slot                            | Keurmerk ART-4 of ART-5, vast aan een vast object.              |
+
+Deze informatie is informatief van aard en mag daarom niet worden gebruikt als juridisch advies.
 
 ## Vrije doorgang van 90 cm
 
@@ -42,7 +44,7 @@ Veel gemeenten hanteren de richtlijn van [CROW](https://nl.wikipedia.org/wiki/CR
 
 ## Betaald parkeren
 
-In een parkeervak in een betaalde zone geldt het reguliere parkeertarief. Sommige gemeenten stellen motoren vrij. De kaart toont per gemeente of motoren gratis parkeren in betaalzones. Betalen kan op kenteken met een parkeerapp. 
+In een parkeervak in een betaalde zone geldt het reguliere parkeertarief. Sommige gemeenten stellen motoren vrij. De kaart toont per gemeente of motoren gratis parkeren in betaalzones. Betalen kan op kenteken met een parkeerapp.
 
 ## Diefstal en verzekering
 
