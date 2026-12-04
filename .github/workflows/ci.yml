@@ -137,4 +137,4 @@ jobs:
         If you're interested in the changes, [click here to see the diff]($SERVER/$REPO/compare/$BEFORE...$GITHUB_SHA).
         EOT
         sed -i "s|:latest|:main-$SHORT|" docker-compose.yml
-        gh release create "main-$SHORT" --target "$GITHUB_SHA" --title "Docker image $SHORT ($(date -u +%F))" --notes-file notes.md docker-compose.yml
+        gh release create "main-$SHORT" --target "$GITHUB_SHA" --title "Build $SHORT ($(date -u +%F))" --notes-file notes.md docker-compose.yml
