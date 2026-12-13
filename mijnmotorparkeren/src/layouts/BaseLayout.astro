@@ -21,6 +21,7 @@ const {
   schemaMarkup,
   keywords = 'motor parkeren, motorfiets parkeren, parkeerregels, Nederland, gemeente',
 } = Astro.props
+import { jsonLd } from '../utils/jsonLd'
 ---
 
 <!doctype html>
@@ -93,10 +94,14 @@ const {
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Schema Markup -->
-    {schemaMarkup && <script type="application/ld+json" set:html={JSON.stringify(schemaMarkup)} />}
+    {schemaMarkup && <script type="application/ld+json" set:html={jsonLd(schemaMarkup)} />}
 
     <!-- Analytics -->
-    <script defer src="https://a.melosso.com/stats.js" data-website-id="807ab0dd-a02c-4f8a-b663-2be21df8296d"></script>
+    <script
+      defer
+      src="https://a.melosso.com/stats.js"
+      data-website-id="807ab0dd-a02c-4f8a-b663-2be21df8296d"
+    ></script>
   </head>
   <body>
     <slot />
