@@ -11,6 +11,11 @@ export default defineConfig({
     mode: 'standalone',
   }),
   output: 'server',
+  security: {
+    csp: {
+      scriptDirective: { resources: ["'self'", 'https://a.melosso.com'] },
+    },
+  },
   redirects: {
     '/city/[id]': '/stad/[id]',
   },
